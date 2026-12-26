@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contract Review</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="logo" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 14l2 2 4-4"/></svg>
+    </div>
+    <h1>Contract Review</h1>
+  </header>
+
+  <main class="layout">
+    <section class="panel" aria-labelledby="contract-heading">
+      <div class="panel-header">
+        <div class="panel-title">
+          <h2 id="contract-heading">Contract</h2>
+          <p class="subtitle" id="file-name">No file uploaded yet</p>
+        </div>
+        <div class="file-actions" id="file-actions" hidden>
+          <a class="button secondary" id="open-link" target="_blank" rel="noopener">Open in new tab</a>
+          <button type="button" class="button primary" id="replace-button">Replace</button>
+        </div>
+      </div>
+
+      <div class="panel-body">
+        <input type="file" id="file-input" class="visually-hidden" accept="application/pdf,.pdf">
+        <label class="dropzone" id="dropzone" for="file-input">
+          <span class="dropzone-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></svg>
+          </span>
+          <strong>Upload a PDF contract</strong>
+          <span class="hint">Drag and drop it here, or choose a file. It is sent to your n8n workflow when you ask a question.</span>
+          <span class="button accent" aria-hidden="true">Choose PDF</span>
+        </label>
+        <iframe class="viewer" id="viewer" title="Uploaded contract" hidden></iframe>
+      </div>
+
+      <p class="error" id="upload-error" role="alert" hidden></p>
+    </section>
+
+    <section class="panel" aria-labelledby="chat-heading">
+      <div class="panel-header">
+        <div class="panel-title">
+          <h2 id="chat-heading">Chat</h2>
+          <p class="subtitle">Ask a question about your contract</p>
+        </div>
+      </div>
+
+      <div class="messages" id="messages" role="log" aria-live="polite" tabindex="0" aria-label="Conversation">
+        <div class="empty" id="empty-chat">
+          <strong>No messages yet</strong>
+          <p>Upload a contract to read it here while you ask questions.</p>
+        </div>
+      </div>
+
+      <form class="composer" id="chat-form">
+        <textarea id="chat-input" rows="1" placeholder="Type a question..." aria-label="Your question"></textarea>
+        <button type="submit" class="button accent" id="send-button" disabled>Send</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
